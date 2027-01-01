@@ -6,7 +6,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 # Edit these for your deployment.
-Environment=SPHRAGIS_LISTEN_ADDR=:8787
+Environment=SPHRAGIS_LISTEN_ADDR=127.0.0.1:8787
 Environment=SPHRAGIS_UPSTREAM_BASE_URL=https://api.openai.com
 Environment=SPHRAGIS_UPSTREAM_API_KEY=
 Environment=SPHRAGIS_HOME=/var/lib/sphragis

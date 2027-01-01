@@ -31,7 +31,7 @@ type Config struct {
 // defaults returns the baseline config before file and env layering.
 func defaults() Config {
 	return Config{
-		ListenAddr:       ":8787",
+		ListenAddr:       "127.0.0.1:8787",
 		AnthropicBaseURL: "https://api.anthropic.com",
 		OpenAIBaseURL:    "https://api.openai.com",
 		GoogleBaseURL:    "https://generativelanguage.googleapis.com",

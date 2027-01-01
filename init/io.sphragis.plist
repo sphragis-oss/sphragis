@@ -12,7 +12,7 @@
     <key>EnvironmentVariables</key>
     <dict>
         <key>SPHRAGIS_LISTEN_ADDR</key>
-        <string>:8787</string>
+        <string>127.0.0.1:8787</string>
         <key>SPHRAGIS_UPSTREAM_BASE_URL</key>
         <string>https://api.openai.com</string>
         <key>SPHRAGIS_UPSTREAM_API_KEY</key>
