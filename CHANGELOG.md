@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The gateway listens on `127.0.0.1:8787` by default instead of every interface,
+  and so do the systemd and launchd templates. Set `SPHRAGIS_LISTEN_ADDR=:8787`
+  to accept remote clients. The Docker image is unchanged.
+
 ## [0.9.1] - 2026-10-04
 
 ### Fixed

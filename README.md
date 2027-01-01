@@ -96,7 +96,7 @@ make build
 
 export SPHRAGIS_UPSTREAM_BASE_URL=https://api.openai.com
 export SPHRAGIS_UPSTREAM_API_KEY=sk-...   # your real provider key
-./sphragis serve                          # foreground, listens on :8787
+./sphragis serve                          # foreground, listens on 127.0.0.1:8787
 ```
 
 Point any OpenAI SDK at the gateway by setting the base URL to
@@ -317,7 +317,7 @@ Override the calendars with `SPHRAGIS_OTS_CALENDARS` (comma-separated).
 
 | Env var | Default | Purpose |
 |---|---|---|
-| `SPHRAGIS_LISTEN_ADDR` | `:8787` | Address the gateway listens on |
+| `SPHRAGIS_LISTEN_ADDR` | `127.0.0.1:8787` (`:8787` in the Docker image) | Address the gateway listens on. There is no authentication, so `:8787` opens it to the whole network |
 | `SPHRAGIS_UPSTREAM_BASE_URL` | `https://api.openai.com` | Override: route every request here (e.g. Azure, Ollama) |
 | `SPHRAGIS_OPENAI_BASE_URL` | `https://api.openai.com` | Upstream for OpenAI-format paths |
 | `SPHRAGIS_ANTHROPIC_BASE_URL` | `https://api.anthropic.com` | Upstream for Anthropic paths |
@@ -343,7 +343,7 @@ path in `SPHRAGIS_CONFIG`. Environment variables override file values, which
 override defaults.
 
 ```yaml
-listen_addr: ":8787"
+listen_addr: "127.0.0.1:8787"
 anthropic_base_url: "https://api.anthropic.com"
 openai_base_url: "https://api.openai.com"
 google_base_url: "https://generativelanguage.googleapis.com"

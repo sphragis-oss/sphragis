@@ -69,6 +69,12 @@ func TestLoadConfigFileAndEnvPrecedence(t *testing.T) {
 	}
 }
 
+func TestDefaultListenAddrIsLoopback(t *testing.T) {
+	if got := defaults().ListenAddr; got != "127.0.0.1:8787" {
+		t.Errorf("default listen address: got %q", got)
+	}
+}
+
 func TestEUPackFromFileAndEnv(t *testing.T) {
 	dir := t.TempDir()
 	cfgPath := filepath.Join(dir, "sphragis.yaml")
