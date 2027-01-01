@@ -7,11 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2027-01-01
+
 ### Changed
 
-- The gateway listens on `127.0.0.1:8787` by default instead of every interface,
-  and so do the systemd and launchd templates. Set `SPHRAGIS_LISTEN_ADDR=:8787`
-  to accept remote clients. The Docker image is unchanged.
+- **Breaking:** the gateway listens on `127.0.0.1:8787` by default instead of
+  every interface, and so do the systemd and launchd templates. It has no
+  authentication, so the old default exposed `/ui`, `/metrics` and the proxy
+  paths to the local network. Set `SPHRAGIS_LISTEN_ADDR=:8787` to accept remote
+  clients. The Docker image is unchanged.
+
+### Fixed
+
+- `ner/pii-tracer`: an interactive start no longer stops to ask about remote
+  code. The tokenizer is loaded with `trust_remote_code=False`. (#38)
 
 ## [0.9.1] - 2026-10-04
 
@@ -272,7 +281,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependency: `github.com/nbd-wtf/opentimestamps` for Merkle-root anchoring.
 - Apache 2.0 licensed, SPDX headers on all source files.
 
-[Unreleased]: https://github.com/sphragis-oss/sphragis/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/sphragis-oss/sphragis/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/sphragis-oss/sphragis/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/sphragis-oss/sphragis/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/sphragis-oss/sphragis/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/sphragis-oss/sphragis/compare/v0.7.0...v0.8.0
